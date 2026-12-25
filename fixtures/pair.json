@@ -1,0 +1,76 @@
+{
+  "speaker": "ishita_enhi_customer_expressive",
+  "language_code": "en-IN",
+  "model": "bulbul:v4-pro",
+  "seed": "The code is one two three four five six.",
+  "arms": [
+    {
+      "text": "The code is one two three four five six.",
+      "takes": [
+        "hold3_1",
+        "hold3_2",
+        "hold3_3",
+        "hold3_4",
+        "hold3_5"
+      ],
+      "wav_sha256": {
+        "hold3_1": "f120710cb81da6debae4dbec53b0584e11ff5ce475848d676a2a4183a1917087",
+        "hold3_2": "ce063d4e7c039c0d10e270c371e7b302a2062db7fbf6d332a610163ad149526e",
+        "hold3_3": "afccb1341cc2f11a1291958f8d58e188e418c7242b11a74fd534ba6a0bb3cfb9",
+        "hold3_4": "661b784ab3cda8253cadec9392e112d8b12c5cc7f05cc89c98a96d75f7dd887f",
+        "hold3_5": "50c59667c1815fcd23f160a9d9ded0a8cd4cd87349d4851a5a509fa13241673d"
+      }
+    },
+    {
+      "text": "The code is one one one one one one.",
+      "takes": [
+        "hold1_1",
+        "hold1_2",
+        "hold1_3",
+        "hold1_4",
+        "hold1_5"
+      ],
+      "wav_sha256": {
+        "hold1_1": "75838dbe34baa90799f29c1644f45d78cf8d547cf317b7ac92b5f206304e7663",
+        "hold1_2": "0e03cc6f937a2597d509fd341f294c2325af7e603ef2afd7bfad20064faa55f7",
+        "hold1_3": "8be738cbfbca3c4a6df525b61bb08d9322b073c3821dc2019817fe00c5e9e3e9",
+        "hold1_4": "844d53a15d725d5ddd5a5038d155fcd06e4fc46ad8d988768a84e32309698c5f",
+        "hold1_5": "ba0e43e8feb258d8752e55df607e8dba4ae34f03a27179928b2c755bb3c08e31"
+      }
+    },
+    {
+      "text": "The code is 1 1 1 1 1 1.",
+      "takes": [
+        "hold0_1",
+        "hold0_2",
+        "hold0_3",
+        "hold0_4",
+        "hold0_5"
+      ],
+      "wav_sha256": {
+        "hold0_1": "e73a0c747cb6cb7e9bd8e07ea41e730203a00cc5cedb358f9690fd08423e568c",
+        "hold0_2": "ba330f85c65a66e79dbce06c1cca33ee4b77584cd3a74f4fd8df4700b98b2b92",
+        "hold0_3": "cab935b8cc5e3868def910bbd8ce5a259aa07a289a9301ac15a8a62eed5f4e4e",
+        "hold0_4": "94222ff4f0e4bc1de01a428dbe2473346e0cdf71eb8dffa08f4a2476fd78ec3c",
+        "hold0_5": "098a2600dadc50f66cbc7e9b5c6a1aa80afadcdc0d936cfab2354e1ae3e83bef"
+      }
+    },
+    {
+      "text": "The code is one one one, one one one.",
+      "takes": [
+        "hold2_1",
+        "hold2_2",
+        "hold2_3",
+        "hold2_4",
+        "hold2_5"
+      ],
+      "wav_sha256": {
+        "hold2_1": "e12af9c05359c32f999214e1159f4a068e88e6caea30c0df9b92a916d97d8eaa",
+        "hold2_2": "25ac6e15c971394b3d78d13a944fc7da548c190ec531c10e92270eec1c492194",
+        "hold2_3": "9451c68be6d64953a5c62dca380d795cc9b69474321e325c241b184556b56bb8",
+        "hold2_4": "8ed79e2772c72a293941b134019fa1dc7f11fd180caef1647a982882c6837725",
+        "hold2_5": "7842cbdd0c237fccb64d354218b57f47299caf048eb48d277eb9e0fd771d13a0"
+      }
+    }
+  ]
+}

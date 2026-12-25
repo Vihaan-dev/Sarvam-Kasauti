@@ -32,15 +32,31 @@ Use one page. A dark navy background, ivory text, amber highlighted regions and 
 - One process with a bounded asyncio queue, a single active search and at most two concurrent provider calls initially. Persist immutable request and result JSON plus WAV files per take in a local directory. Write via temporary file then rename. Restore completed runs on restart and mark interrupted work incomplete. Use unique IDs and preserve fresh reruns. Store failed attempts separately.
 - Ship a static replay of a selected run with the same UI for judging. The local app runs live calls. Use synthetic scripts and approved demo audio only in public exports. Keep provider keys and private beta access details server-side. Handle 422 access errors explicitly, honour Retry-After for throttling and cap retries. Count every attempt against the configured budget. Check current credits before increasing the limit.
 
-## What the search actually does
+## From a normal sentence to a benchmark
 
-Start with short authored Hindi and Hinglish scripts, two Pro-compatible voices and manually marked facts. Use valid supported tags and settings, native-script numbers or words, punctuation, line breaks and code switching. A mutation records one edit, the expected invariants and the parent ID. Keep typed facts fixed through rewrites. Never pass random generated text off as equivalent. Start with templates, no language model needed.
+**Day 2 implementation.** Enter “Your OTP is 004207.” Extract the single digit sequence as text so the leading zeroes survive. Freeze the phrase, model, voice, language and settings. Create a control, alternative renderings and stress inputs. Save the expected digits on each case. Stress edits can intentionally change the value. A comma or a deliberate repetition disables timing checks where the pause or extra syllables were requested. Unsupported prose gets punctuation experiments and acoustic checks only. The first grammar recognises simple English or Roman Hinglish OTP, PIN and code readbacks. Use synthetic codes for the public demo.
 
-1. Generate three controls for each starting script and voice. Measure ordinary differences. Explore combinations by applying one valid edit at a time to the seed or a retained example.
-2. In ten calls, aim for five diverse new candidates, three neighbours of surprising cases and two confirmation or reduction calls. Reassign empty queues to exploration. Deduplicate requests except intentional repeats. Keep the best few distinct cases by signal, voice and edit type. Randomise ties using a saved seed. Reserve a final replay budget before starting new leads.
-3. Score only eligible measurements. Divide the absolute change from the matched control median by the larger of median absolute deviation and a practical floor. Start with 250 ms for pauses, 15% of control speaking duration for timing, 2 dB for level. Use the highest eligible signal to prioritise investigation. Record direction and raw units. Tune against clean repeated takes. A score of 3 starts a replay. The score is a heuristic.
-4. Repeat the edited and control requests to reach three takes per side for promising cases. Report counts for both sides. Prioritise a signal recurring in at least two edited takes and zero controls. Treat other cases as intermittent or inconclusive. Keep the unedited control matched to the current shortened text.
-5. Try removing unrelated clauses, words and edits while preserving well-formed tags, marked facts and the same measured symptom. Recheck the best shortened pair. Stop at the call cap. Show the shortest observed reproducer, with a link to its original. A failed retry is an API error and earns no audio score.
+### How the next input is chosen
+
+1. Get three distinct baseline recordings. A duplicate audio hash adds no new evidence. Start with one variant per edit family at the original digit length. Prefer coverage of untried families when there is no lead.
+2. Compare each case to a matched control. Compute the difference in rates of shared readback mismatches. Independently score eligible acoustic shifts using the control median and median absolute deviation, with floors of 250 ms for gaps, 15 percent for active duration and 2 dB for level. Keep raw units. An acoustic score of three triggers a rerun. A shared wrong read triggers a second take. Use the greater of the acoustic score or three times the positive mismatch-rate gap as a queue priority. This is a heuristic.
+3. Before attributing a lead to the edit, ensure three distinct matched controls and repeat the exact edited request. Two shared mismatches among at least three observations can justify looking deeper when the control rate is lower. Keep the readbacks for each take. Disagreements enter the listening queue. Human evidence can suppress a false lead.
+4. Preserve the digits while changing just their rendering, e.g. words to spaced digits or grouped words. If evidence points to repeated digit words, try one fewer repetition and author the shorter expectation. Pair the shorter probe with a varied code of that length. Record the parent, evidence and reason at every decision. A shorter case must reproduce before we call it a smaller trigger.
+5. Day 2 runs this policy as offline next-request advice using successively revealed stored takes. Historical generation order was manual. Day 3 will execute the recommendation inside a bounded loop, precharge attempts, stop after cancellation or exhaustion, and isolate the smallest observed trigger. Reserve confirmation calls outside discovery, alternate fresh control and edit requests, and report both denominators. Failures in the provider or invalid WAVs stay outside the score.
+
+### How the harness avoids memorising the demo
+
+A digit grammar supplies the expected answer independently of any recognizer. Only the edit families and comparison rules are hand-authored. Six repeated ones is one possible probe. For example, an input beginning with 8 produces a family centred on 8. A scripted change in the number is always labelled stress. If the caller requires verbatim factual preservation, restrict the pool to preserving edits. For unsupported inputs, limit scoring to acoustics. On Day 3 add a second family for times using authored equivalents, with ambiguous readings sent for clarification.
+
+On Day 3 hold out a different digit and a second sentence from all tuning. Compare guided and round-robin selection on identical precomputed outcomes with equal attempt budgets. Test no fault, an isolated recognizer mistake and a recurring injected edit. Record calls to first candidate, resolved false leads, shortest replayed case and calls lost to transport. Keep one out of five exploratory slots for unrelated edits. Reject duplicate requests during exploration, then allow them deliberately during replay. Use a separate randomised confirmation set after the search freezes its candidate. Preserve renderings, controls and listeners even if a follow-up is clean. On Day 4 use the same protocol for fresh live tests.
+
+### Distinguish a synthesis lead from a recognition error
+
+Store raw transcripts and digits separately. A single transcript or a provider warning is weak evidence. A shared mismatch is a listening candidate. Repeated recognizer errors are possible on repeated words, even when both recognizers agree. For consequential flags, collect independent blind typed readbacks from two people, keyed by recording hash and distinct reviewer ID. Agreement with the expected digits points to a recognition issue when the machines differ. Agreement on a different value supports an audible discrepancy. Listener disagreement stays unresolved. Require comparison with the exact input, fresh control replays and listening review before including a verified issue in beta feedback. Provider warnings never vote. Use genuine blinded listener entries only.
+
+### Product demo
+
+Start with a varied code, reveal the adaptive decisions, play a matched pair with labels hidden, and let judges enter what they heard before they see the transcripts. Show the same prompt across multiple takes, then the best observed formatting alternative with its sample size. A changed outcome on a rerun is part of the evidence. Keep observed runs and hypothetical recommendations clearly labelled. See [Day 2 verification](DAY2.md).
 
 ### Measurements and limits
 
@@ -58,19 +74,19 @@ Keep pitch and sentence-level alignment optional. Validate the timestamps availa
 
 ## Five days × four hours
 
-The 20-hour budget includes review. Agent assignments below share those windows. Day 1 experiments used 12 TTS and 12 STT requests. Review the account balance before expanding the experiment.
+The 20-hour budget includes review. Agent assignments below share those windows. The pilot and follow-up used 80 TTS and 64 STT requests in total. The original 80-generation allocation is spent. Day 2 uses saved takes and injected transports. Review the account balance before expanding the experiment.
 
 | Day | Four-hour allocation | Exit check |
 |---|---|---|
 | **1 · Dec 25** | 2h direct Pro pilot, 1h paired measurements and transcript review, 1h offline CLI and verification | Saved WAVs and raw transcripts, reproducible measurements, warning inventory and documented uncertainties. See [pilot report](DAY1.md). |
-| **2 · Dec 26** | 1h freeze contracts and fixtures, 1h generation and persistence, 2h checks and damaged controls | One command saves and measures fresh takes. Known pauses, clipped peaks and abrupt endings tested against clean repeats. Preserve provider warnings separately. |
-| **3 · Dec 27** | 1h edit operators, 1h prioritisation, 1h confirmation and shrinking, 1h budget and cancellation checks | A deterministic fixture reproduces a trigger, shrinks it and stops at the call limit. Retain matched control observations. |
+| **2 · Dec 26** | 1h contracts and benchmark design, 1h capture and replay, 2h evidence and injected faults | One command saves and measures fresh takes. Known pauses, clipped peaks and abrupt endings tested against clean repeats. Preserve provider warnings separately. |
+| **3 · Dec 27** | 1h feed edits into the runner, 1h scheduling and ledger, 1h fresh confirmation and shrinking, 1h cancellation and replay checks | A deterministic fixture reproduces a trigger, shrinks it and stops at the call limit. Retain matched control observations. |
 | **4 · Dec 28** | 2h bounded Pro search and confirmation, 1h independent backend acceptance and offline export, 1h first UI implementation | A real export replays offline at hour 15. Start UI after that check. |
 | **5 · Dec 29** | 2h waveform playback, history and export controls, 1h UI testing and walkthrough, 1h video, README and feedback | Verify the judge flow, clean start and exported data. Record a demo. Dec 30 is the submission deadline. |
 
-Before Day 2, check actual billing. Use a provisional ceiling of 80 TTS attempts including the first 12, subject to available credits. Of the 68 remaining, reserve 12 for matched controls, 24 for exploration, 12 for targeted edits and 20 for replay or shrinking. Count each attempt. Track transcription separately. Prioritise one voice if the budget is tight.
+For the Day 4 live run, first check beta credit usage and agree on a new cap. Record synthesis and recognition attempts separately, including throttles, interrupted requests and failed calls. Reserve part of the cap for fresh confirmations. Reuse the saved experiment for offline demos.
 
-Cut repetition first if delayed. Retain search, matched replay and minimisation. At hour 15, prioritise a working local demo and a real saved run. A clean run can be shown alongside clearly labelled injected faults that verify the harness.
+Cut detection of unrequested duplicated audio first if delayed. Keep deliberate repeated-digit stress tests. Retain search, matched replay and minimisation. At hour 15, prioritise a working local demo and a real saved run. A clean run can be shown alongside clearly labelled injected faults that verify the harness.
 
 ## Shared implementation contract
 
