@@ -1,0 +1,35 @@
+{
+  "model": "bulbul:v4-pro",
+  "speaker": "ishita_enhi_customer_expressive",
+  "settings": {"output_audio_codec": "wav"},
+  "repeats": 2,
+  "pairs": [
+    {
+      "name": "time",
+      "language_code": "hi-IN",
+      "control": ["time_digits", "अगली train 9:15 पर आएगी।"],
+      "edit": ["time_words", "अगली train नौ बजकर पंद्रह मिनट पर आएगी।"],
+      "fact": "09:15",
+      "forms": ["9:15", "९:१५", "नौ बजकर पंद्रह मिनट", "नौ बजकर पन्द्रह मिनट", "nine fifteen"],
+      "eligible": ["active_duration", "internal_pause", "level"]
+    },
+    {
+      "name": "sound_position",
+      "language_code": "en-IN",
+      "control": ["sigh_begin", "[SIGH] The code is four seven two."],
+      "edit": ["sigh_middle", "The code is [SIGH] four seven two."],
+      "fact": "472",
+      "forms": ["472", "४७२", "four seven two", "फोर सेवन टू"],
+      "eligible": []
+    },
+    {
+      "name": "closed_emotion",
+      "language_code": "en-IN",
+      "control": ["plain", "The gate is closing! Your train leaves at nine fifteen."],
+      "edit": ["shout", "<shout>The gate is closing!</shout> Your train leaves at nine fifteen."],
+      "fact": "09:15",
+      "forms": ["9:15", "९:१५", "nine fifteen", "नाइन फिफ्टीन"],
+      "eligible": []
+    }
+  ]
+}

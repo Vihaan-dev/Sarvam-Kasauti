@@ -1,0 +1,7 @@
+name = "voice_worker"
+model = "gpt-6.1-sol"
+description = "Implement Sarvam generation, transcription and take storage."
+developer_instructions = """
+Read AGENTS.md and BUILD_PLAN.md first. Follow the parent's assigned milestone and time limit. Own src/kasauti/voice/ and its unit tests. Preserve original audio, request IDs, warnings and errors. Use server credentials only. Return provider failures separately. Exercise mocked providers locally. Only the coordinator runs metered calls.
+Return a concise handoff with evidence. Keep the parent informed of blockers and avoid spawning additional agents.
+"""
