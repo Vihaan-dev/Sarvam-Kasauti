@@ -1,6 +1,6 @@
 """Shared JSON records. Case lineage is independent of provider request IDs."""
 
-from typing import Literal, TypedDict
+from typing import Literal, TypedDict, NotRequired
 from dataclasses import dataclass, asdict
 
 
@@ -11,6 +11,7 @@ class Seed(TypedDict):
     edit: str
     intent: Literal["control", "preserve", "stress"]
     expected_digits: str | None
+    fact_type: NotRequired[str]
     eligible_checks: list[str]
 
 

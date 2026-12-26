@@ -54,6 +54,11 @@ def record(name, case, meta, wav, transcripts, listeners=()):
         error=meta.get("error"),
         evidence=assess(case["expected_digits"], transcripts, listeners),
     )
+    if case.get("fact_type") == "time":
+        from .search.clocks import read_clock
+        clock_values = {key:read_clock(line) for key,line in transcripts.items()}
+        item["evidence"] = assess(case["expected_digits"], clock_values, listeners)
+        item["evidence"]["kind"] = "clock"
     if item["status"] == "ok":
         try:
             item["measurements"] = measure(wav)

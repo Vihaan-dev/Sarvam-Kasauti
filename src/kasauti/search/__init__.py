@@ -39,7 +39,7 @@ def _fact(text):
     return match.span("digits"), digits
 
 
-def design(text: str) -> list[dict]:
+def _english(text: str) -> list[dict]:
     """Return the original first, followed by matched, deduplicated seed edits.
 
     Formatting preserves a recognized fact. Repetition and varied controls change
@@ -152,3 +152,31 @@ def design(text: str) -> list[dict]:
             root,
         )
     return result
+
+def design(text: str) -> list[dict]:
+    """Compile a typed prompt, restoring its original wrapper and language."""
+    from ..languages import adapt_seed
+    if not isinstance(text, str) or len(text) > 500:
+        return _english(text)
+    from .clocks import clock_design
+    schedules = clock_design(text)
+    if schedules:
+        return schedules
+    adapted = adapt_seed(text)
+    if not adapted:
+        return _english(text)
+    template, render = adapted
+    variants = _english(template)
+    seen = set()
+    keys = {}
+    result = []
+    for c in variants:
+        script = render(c['text'])
+        if script in seen or len(script)>500:
+            continue
+        seen.add(script)
+        identifier = hashlib.sha256(script.encode()).hexdigest()[:20]
+        keys[c['id']] = identifier
+        result.append(dict(c, text=script, id=identifier,
+                           parent_id=keys.get(c["parent_id"])))
+    return result or _english(text)

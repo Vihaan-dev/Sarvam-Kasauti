@@ -51,6 +51,35 @@ python3.12 -m kasauti replay runs/example
 
 Capture generates and measures audio. Replay runs locally and can load saved transcripts. The [Day 2 guide](DAY2.md) covers transcript files, offline replay and blind readbacks. The original beta recordings and credentials remain private, so the full archive command requires the local experiment files.
 
-## Build status
+## Run the automatic search and listening studio
 
-The CLI supports benchmark design, bounded capture, offline analysis and next-request recommendations. Automatic execution of the search loop, fresh confirmation runs and the listening interface are scheduled in the [five-day plan](BUILD_PLAN.md).
+From the repo root, use Python 3.12. These commands use the private recordings on the pilot machine. The server binds to loopback. Listening, script design and replay spend zero credits.
+
+```sh
+export PYTHONPATH=src
+python3.12 -m kasauti search --budget 20 > runs/replay-20.json
+python3.12 -m kasauti studio --port 8766
+```
+
+Open [Hinglish](http://127.0.0.1:8766/#mix) and count the zeros on B before revealing its readbacks. Compare takes 4, 6 and 8. The original 20 tab supports budgeted, cancellable archive replay. The other tabs play saved API runs. Private experiment files are excluded from Git. On a clean checkout, use the offline design command and tests above, or create a recording directory using the opt-in live command below. The studio discovers completed experiment folders beneath its recordings directory at startup.
+
+### Metered CLI
+
+Use an enabled speaker and export SARVAM_API_KEY on the server. The optional local Whisper base decoder needs cached weights at ~/.cache/whisper/base.pt, ffmpeg, torch and openai-whisper installed in the decoder interpreter. Set KASAUTI_WHISPER_PYTHON to that interpreter path. Run a new experiment under a fresh folder using synthetic codes.
+
+```sh
+export PYTHONPATH=src
+python3.12 -m kasauti search --live --directory runs/day3/trial \
+  --text "Your code is 824396." --language en-IN --speaker "$PRO_SPEAKER" \
+  --budget 12 --decisions 3 > runs/trial-report.json
+```
+
+Each TTS and Saaras call has its own attempt reservation. The generation limit also caps Saaras. The Decisions cap is separate. Create a STOP file inside the experiment directory to prevent further dispatch. A fresh experiment directory prevents reuse of a paid run. The CLI retains original WAVs, request metadata, warning flags, transcripts, per-step decisions and a JSON report. Interrupted attempts stay reserved. Use --preserve-only for formatting edits that retain the fact.
+
+### Day 3 observations
+
+After the 20-clip archive test we ran 64 fresh Bulbul v4 Pro requests, 64 Saaras v3 reads and 19 [Sarvam Prism Decisions](src/kasauti/decisions.py) requests. English and Hindi code prompts, Kannada, mixed Hindi/English and English train times were covered. The [adaptive loop](src/kasauti/search/loop.py) explores, repeats suspicious edits against varied controls, and attempts shorter repeated runs after fresh reproduction. The [live runner](src/kasauti/runner.py) gives Prism just the two machine transcripts. It helps prioritise listening without changing the authored expectation or counting as another listener.
+
+The Hinglish stress case expected six zeroes. Two readbacks agreed on five in discovery and one of two edited replays. The other replay had conflicting reads. This lead remains unconfirmed. Kannada showed eight single-reader results out of twelve. The six clock readbacks initially failed parsing. We added support for dotted times and transliterated readbacks after inspecting those clips, so these six are parser regression examples. No new synthesis defect has been verified by listeners.
+
+Run the full suite with `PYTHONPATH=src python3.12 -m pytest -q` with pytest installed. See [the build plan](BUILD_PLAN.md) for later milestones.

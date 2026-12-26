@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kasauti — listen closer</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/">kasauti<span>●</span></a><span class="edition">THE SPEECH TESTING STUDIO</span><span class="local">LOCAL · SAVED AUDIO</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">BULBUL V4 PRO / EXPERIMENTS</p><h1>Listen closer<span>.</span></h1></div><p class="intro-note">Play the two takes. Count the digits you hear, then reveal what each speech recognizer picked up.</p></section>
+<nav id="library" aria-label="Recording sessions"></nav>
+<div class="runbar"><span id="provenance">Opening saved audio…</span><span id="run-status" role="status">Loading</span></div>
+<section class="comparison" aria-label="Paired audio comparison">
+<div class="section-head"><div><p class="eyebrow">01 / THE LISTENING ROOM</p><h2>Compare takes.</h2></div><button id="compare" class="primary" disabled>▶ Play comparison</button></div>
+<p id="pair-note" class="muted">Recordings appear here when the local archive is available.</p>
+<div class="players" id="players"></div>
+<div class="comparison-footer"><label class="switch"><input id="auto-switch" type="checkbox" checked> Play A, then B</label><span>AI-generated speech · original recording levels</span></div>
+</section>
+<section class="workbench"><div class="search-panel"><p class="eyebrow">02 / THE EXPERIMENT</p><h2>Search history.</h2><p class="muted">Replay a bounded search through archived recordings. All playback is local.</p><form id="search-form"><label for="seed">Archived seed</label><textarea id="seed" rows="2" readonly placeholder="Waiting for the archived seed…"></textarea><div class="budget-row"><label for="budget">Attempt budget <output id="budget-value">20</output></label><input id="budget" type="range" min="3" max="20" value="20"></div><div class="actions"><button id="run" class="primary" disabled>Run saved search ↗</button><button id="stop" type="button" disabled>Stop</button></div></form><p id="message" role="status" class="message"></p><details><summary>Sketch a different probe <span>OFFLINE PREVIEW</span></summary><label for="probe">Your script</label><textarea id="probe" rows="3" placeholder="Your OTP is 004207."></textarea><button id="design" type="button">Preview edits →</button><p class="muted small">Design only. Other prompts cannot run against this archive.</p><div id="design-results"></div></details></div><div class="activity-panel"><div class="activity-heading"><h3>Search activity</h3><span id="attempts">—</span></div><ol id="activity"><li class="empty">The decision trail will appear here.</li></ol><div id="next-probe"></div></div></section>
+<footer><span>KASAUTI / A TEST OF THE VOICE</span><span>Machine readbacks are leads. Listening is the evidence.</span></footer>
+</main></body></html>

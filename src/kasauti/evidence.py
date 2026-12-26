@@ -1,47 +1,17 @@
 """Separate recognition, listener evidence and acoustic outliers."""
 
-import re
 import statistics
 from collections import Counter
-from unicodedata import decimal
 
 from .contracts import Finding, Take
 
 
-_DIGITS = {
-    word: str(i)
-    for group in (
-        "zero one two three four five six seven eight nine",
-        "ज़ीरो वन टू थ्री फोर फाइव सिक्स सेवन एट नाइन",
-        "शून्य एक दो तीन चार पाँच छह सात आठ नौ",
-    )
-    for i, word in enumerate(group.split())
-}
-_DIGITS.update({"जीरो": "0", "फाइव": "5", "पांच": "5", "फोर": "4", "सात": "7", "छः": "6"})
-
-
 def extract_code(text: str) -> str | None:
     """Narrow readback grammar. Abstain on competing numbers and corrections."""
+    from .languages import readback_digits
     if not text:
         return None
-    parts = re.findall(r"\d+|[a-z]+|[ऀ-ॿ]+", text.casefold().replace("।", " "))
-    result = []
-    ended = False
-    for part in parts:
-        if part in {"correction", "sorry", "actually", "double", "triple", "सुधार", "नहीं"}:
-            return None
-        if part.isdecimal():
-            token = "".join(str(decimal(c)) for c in part)
-        else:
-            token = _DIGITS.get(part)
-        if token is None:
-            if result:
-                ended = True
-        elif ended:
-            return None
-        else:
-            result.append(token)
-    return "".join(result) or None
+    return readback_digits(text)
 
 
 def assess(expected, transcripts, listeners=()):
